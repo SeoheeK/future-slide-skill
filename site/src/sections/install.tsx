@@ -27,6 +27,8 @@ export function Install() {
             <ShellPrompt />
             mkdir -p ~/.codex/skills{"\n"}
             <ShellPrompt />
+            cp -R skills/future-slide ~/.codex/skills/{"\n"}
+            <ShellPrompt />
             cp -R skills/gpt-slide-design ~/.codex/skills/{"\n"}
             <ShellPrompt />
             cp -R skills/gpt-slide-plan ~/.codex/skills/{"\n"}

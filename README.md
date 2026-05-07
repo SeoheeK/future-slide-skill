@@ -209,11 +209,25 @@ $gpt-slide-generate
 ## Output artifacts
 
 This bundle includes:
+- `skills/future-slide/SKILL.md` — optional orchestrator that enforces the full four-stage sequence
 - `skills/gpt-slide-design/SKILL.md`
 - `skills/gpt-slide-plan/SKILL.md`
 - `skills/gpt-slide-prompt/SKILL.md`
 - `skills/gpt-slide-generate/SKILL.md`
 - `templates/DESIGN_TEMPLATE.md`
+
+## Optional orchestrator skill
+
+Use **`future-slide`** when you want one skill to enforce the complete chain while
+still preserving the four separate responsibilities internally:
+
+1. extract `DESIGN.md`
+2. write `slide_plan.json`
+3. write `slide_prompts.json`
+4. render and save `page_1.png ... page_N.png`
+
+Use the individual `gpt-slide-*` skills when you want to review or revise each
+stage before moving to the next one.
 
 ## Current skill responsibilities
 
@@ -271,6 +285,7 @@ Codex skills directory:
 
 ```bash
 mkdir -p ~/.codex/skills
+cp -R skills/future-slide ~/.codex/skills/
 cp -R skills/gpt-slide-design ~/.codex/skills/
 cp -R skills/gpt-slide-plan ~/.codex/skills/
 cp -R skills/gpt-slide-prompt ~/.codex/skills/
