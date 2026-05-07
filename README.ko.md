@@ -152,11 +152,25 @@ $gpt-slide-generate
 
 ## 포함된 파일
 
+- `skills/future-slide/SKILL.md` — 전체 4단계 순서를 강제하는 선택형 오케스트레이터
 - `skills/gpt-slide-design/SKILL.md`
 - `skills/gpt-slide-plan/SKILL.md`
 - `skills/gpt-slide-prompt/SKILL.md`
 - `skills/gpt-slide-generate/SKILL.md`
 - `templates/DESIGN_TEMPLATE.md`
+
+## 선택형 오케스트레이터 스킬
+
+**`future-slide`**는 하나의 스킬로 전체 체인을 강제하고 싶을 때 사용합니다.
+내부적으로는 여전히 네 역할을 분리합니다.
+
+1. `DESIGN.md` 추출
+2. `slide_plan.json` 작성
+3. `slide_prompts.json` 작성
+4. `page_1.png ... page_N.png` 생성 및 저장
+
+각 단계를 검토하거나 수정하면서 진행하고 싶다면 개별 `gpt-slide-*` 스킬을
+순서대로 사용하는 편이 좋습니다.
 
 [맨 위로](#future-slide-skill)
 
@@ -185,6 +199,7 @@ npx skills add https://github.com/jyoung105/future-slide-skill.git
 
 ```bash
 mkdir -p ~/.codex/skills
+cp -R skills/future-slide ~/.codex/skills/
 cp -R skills/gpt-slide-design ~/.codex/skills/
 cp -R skills/gpt-slide-plan ~/.codex/skills/
 cp -R skills/gpt-slide-prompt ~/.codex/skills/
